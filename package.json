@@ -1,0 +1,35 @@
+{
+  "name": "playwright-ai-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal, maintainable Playwright and TypeScript starter with AI guidance and portable CI.",
+  "author": "Gustavo Paes <gustavinpaes007@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test tests/smoke",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:list": "playwright test --list",
+    "report": "playwright show-report",
+    "pw:install": "playwright install chromium",
+    "pw:install:ci": "playwright install --with-deps chromium",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:list",
+    "verify": "npm run check && npm run test:smoke"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.4",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^24.13.3",
+    "dotenv": "^17.4.2",
+    "typescript": "^5.9.3"
+  }
+}
