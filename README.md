@@ -1,5 +1,7 @@
 # Playwright AI Starter
 
+**English** | [Portugues (Brasil)](README.pt-BR.md)
+
 [![Playwright](https://img.shields.io/badge/Playwright-TypeScript-2EAD33)](https://playwright.dev/)
 [![CI](https://github.com/GustaPaes/playwright-ai-starter/actions/workflows/playwright.yml/badge.svg)](https://github.com/GustaPaes/playwright-ai-starter/actions/workflows/playwright.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -11,7 +13,7 @@ A minimal, maintainable Playwright and TypeScript starter for humans and AI codi
 - Starts in minutes with one browser and one clear example.
 - Uses semantic locators and web-first assertions.
 - Keeps tests, page objects, and configuration separated.
-- Gives AI agents concise rules and a reusable prompt.
+- Gives AI agents a required seven-step workflow and reusable prompt pack.
 - Runs the same npm commands locally, on GitHub, and on Azure DevOps.
 - Avoids credentials, mocks, databases, and company-specific assumptions.
 
@@ -32,6 +34,8 @@ npm ci
 npm run pw:install
 npm run verify
 ```
+
+For a new application, follow [Adopting The Template](docs/ADOPTING_THE_TEMPLATE.md). For AI-assisted setup, start with [AI Guide](docs/AI_GUIDE.md) or `.github/prompts/adopt-template.prompt.md`.
 
 Open the HTML report after a run:
 
@@ -100,25 +104,42 @@ npm run test:debug
 
 ### 5. Ask An AI Agent To Continue
 
-The repository includes `AGENTS.md` and `docs/AI_GUIDE.md`. A good first prompt is:
+The repository includes canonical instructions in `AGENTS.md`, a complete process in `docs/AI_GUIDE.md`, and reusable prompts under `.github/prompts/`. A good first prompt is:
 
 ```text
-Read AGENTS.md, README.md, playwright.config.ts, and the existing test.
-Inspect my application at <URL> and create the smallest reliable test for <feature>.
-Use semantic locators and web-first assertions. Do not use fixed sleeps.
-Run npm run check and the focused test, then report results and blockers.
+Read AGENTS.md and docs/ADOPTING_THE_TEMPLATE.md.
+Adapt this starter to <project> at <URL>.
+The first user outcome is <outcome>. The scenario is <read-only/mutating>.
+Inspect the application before writing code, present a short plan, and implement the smallest reliable test.
+Run npm run check and the focused test. Report evidence and blockers using the standard handoff.
 ```
+
+The AI must follow this sequence:
+
+1. Read repository instructions and existing tests.
+2. Discover the real application behavior.
+3. Classify risk, authentication, and data mutation.
+4. Present a concise test plan.
+5. Implement one vertical scenario.
+6. Run static checks and the focused test.
+7. Report target, commands, result, evidence, and blockers.
+
+It must stop and ask before coding when the target might be production, mutation permission is unclear, the expected outcome is ambiguous, or test-data ownership is unknown.
+
+See [AI Guide](docs/AI_GUIDE.md) for prompts to adopt the template, create a test, debug a failure, and review automation.
 
 ## Commands
 
 | Command | Purpose |
 | --- | --- |
 | `npm run check` | Format check, lint, typecheck, and test discovery |
+| `npm run docs:check` | Validate portable local Markdown links |
 | `npm run verify` | Complete local gate, including the smoke test |
 | `npm run test:smoke` | Run the example smoke suite |
 | `npm run test:headed` | Run with a visible browser |
 | `npm run test:ui` | Open Playwright UI mode |
 | `npm run test:debug` | Open the Playwright inspector |
+| `npm run codegen -- <URL>` | Open Playwright codegen for exploration |
 | `npm run format` | Format the repository with Biome |
 | `npm run report` | Open the latest HTML report |
 
@@ -128,9 +149,10 @@ Run npm run check and the focused test, then report results and blockers.
 src/config/          Environment parsing
 src/pages/           UI-only page objects
 tests/smoke/         Executable examples
+.github/prompts/     Reusable AI tasks
 .github/workflows/   GitHub Actions
 azure-pipelines.yml  Azure DevOps pipeline
-docs/                Architecture, AI guide, and Definition of Done
+docs/                Adoption, architecture, AI workflow, and Definition of Done
 ```
 
 ## CI Evidence
@@ -139,7 +161,7 @@ Both pipelines run quality checks and Chromium tests. They publish:
 
 - Playwright HTML report.
 - JUnit results.
-- Trace on first retry.
+- Trace retained on failure.
 - Screenshot on failure.
 - Video retained on failure.
 
@@ -154,6 +176,8 @@ GitHub Actions derives `BASE_URL` from the current repository, so a public fork 
 5. Review the Tests tab and the `playwright-evidence` artifact.
 
 The YAML uses `ubuntu-latest`. Self-hosted or Azure DevOps Server users can replace the pool and `PublishPipelineArtifact@1` with the artifact task supported by their installation.
+
+When adopting the starter, replace the GitHub workflow's repository-derived `BASE_URL` with the URL variable for your test environment.
 
 ## Adding Authentication
 

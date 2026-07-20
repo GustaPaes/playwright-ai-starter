@@ -16,9 +16,9 @@ const reporter: ReporterDescription[] = [
 export default defineConfig({
   testDir: './tests',
   outputDir,
-  fullyParallel: true,
+  fullyParallel: false,
   forbidOnly: isCi,
-  retries: isCi ? 2 : 0,
+  retries: 0,
   workers: isCi ? 1 : undefined,
   timeout: 30_000,
   expect: {
@@ -30,7 +30,7 @@ export default defineConfig({
     ignoreHTTPSErrors: env.ignoreHttpsErrors,
     actionTimeout: 10_000,
     navigationTimeout: 20_000,
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },

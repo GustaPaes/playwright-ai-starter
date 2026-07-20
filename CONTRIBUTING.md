@@ -18,6 +18,8 @@ npm run test:smoke
 - Update documentation when commands or architecture change.
 - Never include credentials, auth state, reports, traces, or personal data.
 
+When using an AI agent, require it to read `AGENTS.md` and follow `docs/AI_GUIDE.md`. The contributor remains responsible for reviewing generated selectors, data mutations, assertions, and evidence.
+
 ## Before Submitting
 
 ```bash
