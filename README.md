@@ -226,6 +226,6 @@ Keep the test failing and record the outage. Do not convert an HTTP error or tim
 
 ## Maintainer
 
-Created by [GustaPaes](https://github.com/GustaPaes) as a portfolio and community starter. This project is community-maintained and is not affiliated with Microsoft or the Playwright team.
+Created by [GustaPaes](https://github.com/GustaPaes) as a reusable starter for developers and teams. This project is community-maintained and is not affiliated with Microsoft or the Playwright team.
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [MIT License](LICENSE).

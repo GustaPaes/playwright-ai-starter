@@ -229,6 +229,6 @@ Mantenha o teste falhando e registre a indisponibilidade. Nao transforme erro HT
 
 ## Mantenedor
 
-Criado por [GustaPaes](https://github.com/GustaPaes) como portfolio e base para a comunidade. Este projeto e mantido pela comunidade e nao possui afiliacao com a Microsoft ou com o time do Playwright.
+Criado por [GustaPaes](https://github.com/GustaPaes) como uma base reutilizavel para desenvolvedores e equipes. Este projeto e mantido pela comunidade e nao possui afiliacao com a Microsoft ou com o time do Playwright.
 
 Contribuicoes sao bem-vindas. Leia [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) e a [Licenca MIT](LICENSE).
